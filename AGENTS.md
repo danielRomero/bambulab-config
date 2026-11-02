@@ -67,10 +67,26 @@
 
 ## Calibración
 
-- eSUN: **K = 0.025** (impresora, por filamento) y **flow = 1.029** (filamento). Completado.
-- SUNLU: **K = 0.02** (impresora, por filamento) y **flow = 0.98** (calibrado; resultado
-  0 → sin cambio). Completado.
-- TPU: temperatura validada (215 °C); flow sin calibrar.
+### Perfiles PA (K) de la impresora
+
+| Nombre del perfil | K | Vendor / material | Filamento del slicer | Ranura AMS | Estado |
+|---|---|---|---|---|---|
+| `A1 eSUN PLA+` | **0.025** | eSUN / PLA | `A1 · eSUN PLA+` | eSUN PLA+ | calibrado |
+| `A1 SUNLU PLA` | **0.020** | Generic / PLA | `A1 · SUNLU PLA` | Generic PLA | calibrado |
+| `A1 Geeetech TPU` | — | Generic / TPU | `A1 · Geeetech TPU` | Generic TPU | pendiente |
+
+- El **nombre** del perfil es cosmético: el enlace con el filamento es por **vendor + material**
+  (y boquilla), no por el nombre. Se usa sin `·` porque el teclado de la A1 no lo tiene.
+- La pantalla de la impresora **solo lista los perfiles que coinciden con el filamento del AMS**.
+  Si no aparecen los nuevos: revisar el tipo del AMS o abrir `Manage Result` en Studio (fuerza
+  la recarga). Se borran/editan en `Calibration → Flow Dynamics → Manage Result`.
+- Límite: **16 perfiles por boquilla**.
+
+### Flow Rate (va en el preset del filamento, no en la impresora)
+
+- eSUN: **1.029** (calibrado, test +5). Completado.
+- SUNLU: **0.98** (calibrado; resultado 0 → sin cambio). Completado.
+- TPU: sin calibrar (temperatura validada a 215 °C en torre).
 
 ## Claves técnicas aprendidas
 
