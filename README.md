@@ -9,7 +9,7 @@ texturizada**.
 ```
 bambu-config/
 ├── presets/
-│   ├── filament/    # 3 presets de filamento (material)
+│   ├── filament/    # 4 presets de filamento (material)
 │   └── process/     # 4 presets de proceso (cómo se imprime)
 ├── AGENTS.md        # contexto técnico y decisiones (lo carga OpenCode)
 └── README.md
@@ -26,6 +26,7 @@ bambu-config/
 |---|---|---|
 | `A1 · eSUN PLA+` | `eSUN PLA+ @BBL A1` | PLA+ principal · flow y K calibrados |
 | `A1 · SUNLU PLA` | `Generic PLA @BBL A1` | PLA genérico · flow y K calibrados |
+| `A1 · Bambu PLA Basic` | `Bambu PLA Basic @BBL A1` | PLA de Bambu · K calibrado, flow sin calibrar |
 | `A1 · Geeetech TPU` | `Generic TPU @BBL A1` | TPU 95A · temperatura validada en torre |
 
 ### Procesos
@@ -46,7 +47,7 @@ filamentos de la tabla anterior.
 
 1. Abre Bambu Studio.
 2. `File → Import → Import Preset`.
-3. Importa los 3 JSON de `presets/filament/`.
+3. Importa los 4 JSON de `presets/filament/`.
 4. Importa los 4 JSON de `presets/process/`.
 5. Responde **Yes to all**.
 

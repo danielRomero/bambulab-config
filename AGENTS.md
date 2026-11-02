@@ -16,7 +16,7 @@
 ## Repo y flujo de trabajo
 
 - Ubicación: `~/code/bambu-config/` · remoto público: `github.com/danielRomero/bambulab-config`.
-- Contenido versionado: `presets/filament/` (3 JSON), `presets/process/` (4 JSON),
+- Contenido versionado: `presets/filament/` (4 JSON), `presets/process/` (4 JSON),
   `AGENTS.md`, `README.md`.
 - **No versionado a propósito**:
   - `BambuStudio.conf`: contiene el `access_code` LAN y el número de serie. Se conserva
@@ -51,6 +51,9 @@
   temperatura), retracción 0.4 mm.
 - `A1 · SUNLU PLA` → hereda `Generic PLA @BBL A1`. 210/205 °C, scarf seam.
   **flow 0.98 (calibrado)**, K = **0.02**.
+- `A1 · Bambu PLA Basic` → hereda `Bambu PLA Basic @BBL A1`. 220 °C, cama 65 (textured),
+  scarf seam `external`, máx. vol 21 mm³/s y ventilador 60–80 % del base.
+  K = **0.024 en la impresora**; flow sin calibrar (hereda 0.98).
 
 ### Procesos (independientes del material)
 
@@ -73,6 +76,7 @@
 |---|---|---|---|---|---|
 | `A1 eSUN PLA+` | **0.025** | eSUN / PLA | `A1 · eSUN PLA+` | eSUN PLA+ | calibrado |
 | `A1 SUNLU PLA` | **0.020** | Generic / PLA | `A1 · SUNLU PLA` | Generic PLA | calibrado |
+| `A1 · Bambu PLA basic` | **0.024** | Bambu Lab / PLA | `A1 · Bambu PLA Basic` | Bambu PLA Basic | K calibrado, flow pendiente |
 | `A1 Geeetech TPU` | — | Generic / TPU | `A1 · Geeetech TPU` | Generic TPU | pendiente |
 
 - El **nombre** del perfil es cosmético: el enlace con el filamento es por **vendor + material**

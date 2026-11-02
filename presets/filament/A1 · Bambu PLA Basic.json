@@ -1,0 +1,22 @@
+{
+    "filament_extruder_variant": [
+        "Direct Drive Standard"
+    ],
+    "filament_notes": "Bambu PLA Basic. Base: Bambu PLA Basic @BBL A1. 220 C, cama 65 (textured). K (Flow Dynamics) = 0.024 en la impresora. Flow sin calibrar (hereda 0.98). Max vol 21 mm3/s y ventilador 60-80 % del base de Bambu.",
+    "filament_scarf_seam_type": [
+        "external"
+    ],
+    "filament_settings_id": [
+        "A1 · Bambu PLA Basic"
+    ],
+    "from": "User",
+    "inherits": "Bambu PLA Basic @BBL A1",
+    "name": "A1 · Bambu PLA Basic",
+    "nozzle_temperature": [
+        "220"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "220"
+    ],
+    "version": "2.6.0.2"
+}
