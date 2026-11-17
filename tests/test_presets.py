@@ -175,6 +175,16 @@ class TestPoliticas(unittest.TestCase):
                     "cambió la política de scarf de este proceso",
                 )
 
+    def test_ironing_decorativo(self):
+        data = S.load_json(S.PRESETS_DIR / "process" / "A1 · PLA · Decorativo.json")
+        self.assertEqual(data.get("ironing_type"), "top")
+        self.assertEqual(
+            data.get("ironing_pattern"),
+            "archimedeanchords",
+            "el patrón Archimedean es el elegido para el acabado; "
+            "no confundir con 'archimedeanspiral', que el slicer ignora",
+        )
+
     def test_flow_ratio_en_rango(self):
         for path in S.FILAMENT_PRESETS:
             data = S.load_json(path)

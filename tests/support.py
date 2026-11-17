@@ -171,15 +171,24 @@ def known_config_keys() -> set[str]:
             out = subprocess.run(
                 [strings, "-n", "4", str(binary)], capture_output=True, text=True
             ).stdout
-            found = {
-                line
-                for line in out.splitlines()
-                if line.isascii()
-                and line[0].islower()
-                and line.replace("_", "").isalnum()
-                and 3 <= len(line) <= 60
-                and "_" in line
-            }
+            found: set[str] = set()
+            for line in out.splitlines():
+                if not (
+                    line.isascii()
+                    and line
+                    and line[0].islower()
+                    and line.replace("_", "").isalnum()
+                    and 3 <= len(line) <= 60
+                    and "_" in line
+                ):
+                    continue
+                # Las cadenas se agrupan en el binario: de
+                # `support_ironing_pattern` también sale `ironing_pattern`.
+                parts = line.split("_")
+                for i in range(len(parts) - 1):
+                    sufijo = "_".join(parts[i:])
+                    if len(sufijo) >= 3:
+                        found.add(sufijo)
             keys.update(found)
             _write_keys_cache(cache, binary, found)
     return keys
@@ -195,7 +204,7 @@ def _read_keys_cache(path: Path, binary: Path) -> set[str]:
         stat = binary.stat()
         with open(path, encoding="utf-8") as f:
             header = f.readline().strip()
-            if header != f"{stat.st_mtime_ns}:{stat.st_size}":
+            if header != f"v2:{stat.st_mtime_ns}:{stat.st_size}":
                 return set()
             return {line.strip() for line in f if line.strip()}
     except OSError:
@@ -207,7 +216,7 @@ def _write_keys_cache(path: Path, binary: Path, keys: set[str]) -> None:
         stat = binary.stat()
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
-            f.write(f"{stat.st_mtime_ns}:{stat.st_size}\n")
+            f.write(f"v2:{stat.st_mtime_ns}:{stat.st_size}\n")
             f.writelines(f"{k}\n" for k in sorted(keys))
     except OSError:
         pass

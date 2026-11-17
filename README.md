@@ -35,7 +35,7 @@ bambu-config/
 | Preset | Hereda de | Para qué |
 |---|---|---|
 | `A1 · PLA · Funcional` | `0.20mm Strength @BBL A1` | piezas resistentes: 6 paredes, 20 % grid, costura alineada sin scarf |
-| `A1 · PLA · Decorativo` | `0.12mm Fine @BBL A1` | acabado: ironing, arachne; **fuzzy skin manual por objeto** |
+| `A1 · PLA · Decorativo` | `0.12mm Fine @BBL A1` | acabado: ironing Archimedean, arachne; **fuzzy skin manual por objeto** |
 | `A1 · PLA · Miniatura 0.4` | `0.08mm Extra Fine @BBL A1` | miniaturas con 0.4: lento sin llegar al extremo, soportes fáciles de quitar |
 | `A1 · TPU · Lento` | `0.20mm Standard @BBL A1` | TPU a velocidades bajas, con brim, sin scarf |
 
