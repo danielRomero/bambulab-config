@@ -8,8 +8,9 @@
 
 - Impresora: **Bambu Lab A1**, boquilla 0.4, placa **PEI texturizada**.
 - Fedora 44, KDE Wayland. CPU Broadwell 2c/4t, 7.6 GB RAM.
-- Bambu Studio: Flatpak oficial `com.bambulab.BambuStudio` **2.8.2.61**, con override
-  `--socket=wayland`.
+- Bambu Studio: Flatpak oficial `com.bambulab.BambuStudio` **2.9.1** (build `02.09.01.70`),
+  con override `--socket=wayland`. Los presets llevan `version: 2.8.2.61` y se importan
+  sin avisos.
 - Datos del slicer (Flatpak): `~/.var/app/com.bambulab.BambuStudio/`.
 - El slicer sube la CPU a 93–100 °C → **cerrarlo** cuando no se esté usando.
 
@@ -57,16 +58,19 @@
 
 ### Procesos (independientes del material)
 
-- `A1 · PLA · Funcional` → `0.20mm Strength @BBL A1` (`GP080`): 6 paredes, 25 % grid, orden
-  `outer wall/inner wall`, `alternate_extra_wall`, top monotonic, `top_one_wall_type = not apply`.
+- `A1 · PLA · Funcional` → `0.20mm Strength @BBL A1` (`GP080`): 6 paredes, **20 %** grid,
+  orden `outer wall/inner wall`, `alternate_extra_wall`, top monotonic,
+  `top_one_wall_type = not apply`. Costura **`aligned`** y **sin scarf** (el scarf dejaba
+  un *scar* visible en piezas planas).
 - `A1 · PLA · Decorativo` → `0.12mm Fine @BBL A1` (`GP077`): 2 paredes, 15 % gyroid, ironing
-  (12 %/0.1 mm), fuzzy skin `external`, scarf, `wall_generator = arachne`, `detect_thin_wall`,
-  evitar cruces, top monotonic.
-- `A1 · PLA · Miniatura 0.4` → `0.08mm Extra Fine @BBL A1` (`GP076`): lento (pared ext.
-  40 mm/s), soportes árbol, interfaz `auto` (2 capas / 0.5 mm), `support_*_z_distance = 0.12`
-  (fáciles de quitar), `arachne`, `detect_thin_wall`.
+  (12 %/0.1 mm), **sin fuzzy skin** (va por objeto), scarf `external` explícito en el proceso,
+  `wall_generator = arachne`, `detect_thin_wall`, evitar cruces, top monotonic. Sin overrides
+  de velocidad/aceleración: hereda los del `0.12mm Fine`.
+- `A1 · PLA · Miniatura 0.4` → `0.08mm Extra Fine @BBL A1` (`GP076`): pared ext. 80 mm/s
+  (interior 120, relleno 120, top 60), soportes árbol, interfaz `auto` (2 capas / 0.5 mm),
+  `support_*_z_distance = 0.12` (fáciles de quitar), `arachne`, `detect_thin_wall`, sin scarf.
 - `A1 · TPU · Lento` → `0.20mm Standard @BBL A1` (`GP079`): velocidades bajas (pared
-  30 mm/s), gyroid 20 %, brim, evitar cruces, top monotonic.
+  30 mm/s, interior/relleno 50), gyroid 20 %, brim, evitar cruces, top monotonic, sin scarf.
 
 ## Calibración
 
@@ -94,6 +98,14 @@
 
 ## Claves técnicas aprendidas
 
+- **Scarf seam**: el valor vive en el filamento (`filament_scarf_seam_type`) y el proceso
+  solo lo puede apagar/encender con `override_filament_scarf_seam_setting = 1` +
+  `seam_slope_type` (`none` / `external`). Verificado en el gcode: aparece
+  `; override_filament_scarf_seam_setting = 1` y el valor efectivo. Ojo: el scarf puede
+  leerse como un *scar* visible en paredes rectas; en piezas funcionales va apagado.
+- **Fuzzy skin** es por objeto, no del preset: clic derecho → *Per-object settings* →
+  *Fuzzy skin*, o pintando caras con la herramienta *Fuzzy Skin*. Un preset que lo active
+  texturiza **todas** las piezas del plato (pasó en Decorativo).
 - `only_one_wall_top` es una clave **LEGACY** que Bambu 2.8 ignora; la real es
   **`top_one_wall_type`** con valores `not apply` / `all top` / `topmost`. Usamos
   `not apply` (= paredes completas en la cara superior).
@@ -123,6 +135,25 @@
   (del filamento). eSUN ya trae 65 en textured.
 - Retracción es de **máquina** (A1 = 0.8 mm, 30 mm/s); override por filamento con
   `filament_retraction_length`.
+
+## Tiempos medidos (laminado real, no estimación de la UI)
+
+Método: `bambu-studio --slice` en CLI (flatpak) sobre una caja de 30×30×40 mm, presets
+aplanados (`inherits` resuelto) y filamento eSUN. El tiempo sale de
+`result.json → sliced_plates[0].total_predication`.
+
+| Proceso | Antes | Ahora | Base equivalente |
+|---|---|---|---|
+| `A1 · PLA · Decorativo` | 68.1 min (+30 %) | **57.2 min** (+10 %) | 52.2 min (`0.12mm Fine`) |
+| `A1 · PLA · Funcional` | 36.7 min | **35.2 min** | 35.8 min (`0.20mm Strength`) |
+| `A1 · PLA · Miniatura 0.4` | 111.0 min (+45 %) | **89.0 min** (+17 %) | 76.3 min (`0.08mm Extra Fine`) |
+| `A1 · TPU · Lento` | — | 77.0 min | 58.5 min (`0.20mm Standard`) |
+
+- El resto de diferencia en Decorativo es el **ironing** + `arachne`; merece la pena.
+- TPU es lento **por material**: imprimir TPU a las velocidades del base no es viable.
+  No se persigue igualar el base.
+- El coste grande de Decorativo era el fuzzy skin (**+8.6 min**) y las velocidades
+  capadas a mano; el de Miniatura, velocidades 40/60 mm/s en todo.
 
 ## Mantenimiento (lubricación)
 

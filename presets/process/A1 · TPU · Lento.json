@@ -49,6 +49,7 @@
     "overhang_3_4_speed": [
         "15"
     ],
+    "override_filament_scarf_seam_setting": "1",
     "print_extruder_id": [
         "1"
     ],
@@ -58,6 +59,7 @@
     "print_settings_id": "A1 · TPU · Lento",
     "reduce_crossing_wall": "1",
     "seam_position": "back",
+    "seam_slope_type": "none",
     "sparse_infill_density": "20%",
     "sparse_infill_pattern": "gyroid",
     "sparse_infill_speed": [

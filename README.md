@@ -33,13 +33,16 @@ bambu-config/
 
 | Preset | Hereda de | Para qué |
 |---|---|---|
-| `A1 · PLA · Funcional` | `0.20mm Strength @BBL A1` | piezas resistentes: 6 paredes, 25 % grid |
-| `A1 · PLA · Decorativo` | `0.12mm Fine @BBL A1` | acabado: ironing, fuzzy skin, arachne |
-| `A1 · PLA · Miniatura 0.4` | `0.08mm Extra Fine @BBL A1` | miniaturas con 0.4: lento, soportes fáciles de quitar |
-| `A1 · TPU · Lento` | `0.20mm Standard @BBL A1` | TPU a velocidades bajas, con brim |
+| `A1 · PLA · Funcional` | `0.20mm Strength @BBL A1` | piezas resistentes: 6 paredes, 20 % grid, costura alineada sin scarf |
+| `A1 · PLA · Decorativo` | `0.12mm Fine @BBL A1` | acabado: ironing, arachne; **fuzzy skin manual por objeto** |
+| `A1 · PLA · Miniatura 0.4` | `0.08mm Extra Fine @BBL A1` | miniaturas con 0.4: lento sin llegar al extremo, soportes fáciles de quitar |
+| `A1 · TPU · Lento` | `0.20mm Standard @BBL A1` | TPU a velocidades bajas, con brim, sin scarf |
 
 Los procesos son **independientes del material**: se combinan con cualquiera de los
 filamentos de la tabla anterior.
+
+El **scarf seam** (costura en pendiente) va en el filamento, pero los procesos lo
+sobrescriben: Decorativo lo activa y Funcional/Miniatura/TPU lo desactivan.
 
 ## Cómo usarlo
 
@@ -114,3 +117,6 @@ preferencias de interfaz y el historial de `calis`.
 - El **flow ratio (Flow Rate)** está como `filament_flow_ratio` en el JSON del filamento.
 - No hay preset de máquina/impresora de usuario: la A1 usa el preset de sistema.
 - Los `.info` de Bambu Studio se regeneran al reimportar, por eso se ignoran en git.
+- **Fuzzy skin** no está activado en ningún preset: se aplica por objeto cuando
+  interesa (clic derecho en el modelo → *Per-object settings* → *Fuzzy skin*, o pintando
+  caras con la herramienta *Fuzzy Skin* de la barra). Así solo afecta a esa pieza.

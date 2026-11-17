@@ -1,46 +1,14 @@
 {
-    "default_acceleration": [
-        "4000"
-    ],
     "detect_thin_wall": "1",
     "elefant_foot_compensation": "0.1",
     "from": "User",
-    "fuzzy_skin": "external",
-    "gap_infill_speed": [
-        "200"
-    ],
+    "fuzzy_skin": "none",
     "inherits": "0.12mm Fine @BBL A1",
-    "initial_layer_acceleration": [
-        "300"
-    ],
-    "initial_layer_infill_speed": [
-        "60"
-    ],
-    "initial_layer_speed": [
-        "40"
-    ],
-    "initial_layer_travel_acceleration": [
-        "3000"
-    ],
-    "inner_wall_acceleration": [
-        "4000"
-    ],
-    "inner_wall_speed": [
-        "250"
-    ],
-    "internal_solid_infill_speed": [
-        "200"
-    ],
     "ironing_flow": "12%",
     "ironing_spacing": "0.1",
     "ironing_type": "top",
     "name": "A1 · PLA · Decorativo",
-    "outer_wall_acceleration": [
-        "3000"
-    ],
-    "outer_wall_speed": [
-        "120"
-    ],
+    "override_filament_scarf_seam_setting": "1",
     "print_extruder_id": [
         "1"
     ],
@@ -50,23 +18,10 @@
     "print_settings_id": "A1 · PLA · Decorativo",
     "reduce_crossing_wall": "1",
     "seam_position": "back",
+    "seam_slope_gap": "15%",
+    "seam_slope_type": "external",
     "sparse_infill_pattern": "gyroid",
-    "sparse_infill_speed": [
-        "250"
-    ],
-    "top_surface_acceleration": [
-        "1500"
-    ],
     "top_surface_pattern": "monotonic",
-    "top_surface_speed": [
-        "120"
-    ],
-    "travel_acceleration": [
-        "6000"
-    ],
-    "travel_speed": [
-        "500"
-    ],
     "version": "2.8.2.61",
     "wall_generator": "arachne"
 }
