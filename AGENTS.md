@@ -155,6 +155,21 @@ aplanados (`inherits` resuelto) y filamento eSUN. El tiempo sale de
 - El coste grande de Decorativo era el fuzzy skin (**+8.6 min**) y las velocidades
   capadas a mano; el de Miniatura, velocidades 40/60 mm/s en todo.
 
+## Tests
+
+- `python3 -m unittest discover -s tests -t . -v` (unos 6 s con slicer instalado).
+- `tests/test_presets.py` (sin slicer): formato exacto (indent 4, claves ordenadas, salto
+  final), nombres, `inherits` resoluble, claves conocidas por el slicer, políticas y
+  secretos. La lista de claves válidas sale de los JSON del slicer + `strings` del binario
+  (caché en `~/.cache/bambu-config-tests/`, se refresca al actualizar el slicer).
+- `tests/test_slicing.py`: lamina la caja de 30×30×40 con el CLI y exige que **cada clave
+  del preset** aparezca con ese valor en la cabecera del gcode. Es lo único que detecta
+  claves inválidas: el slicer **ignora en silencio** las que no conoce (probado con un typo).
+- Límites de tiempo respecto al perfil base: Decorativo **1.20×**, Funcional **1.10×**,
+  Miniatura **1.25×**, TPU **1.40×**. Si se cambia un preset a propósito, se actualiza el
+  límite en `tests/test_slicing.py`; si salta sin querer, es una regresión.
+- El test de laminado se salta si no hay flatpak/slicer (CI sin GUI).
+
 ## Mantenimiento (lubricación)
 
 - Raíles X e Y + poleas tensoras: **ACEITE** (mensual). **Nunca grasa en el raíl X.**

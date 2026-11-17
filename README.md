@@ -11,6 +11,7 @@ bambu-config/
 ├── presets/
 │   ├── filament/    # 4 presets de filamento (material)
 │   └── process/     # 4 presets de proceso (cómo se imprime)
+├── tests/           # comprobaciones automáticas de los presets
 ├── AGENTS.md        # contexto técnico y decisiones (lo carga OpenCode)
 └── README.md
 ```
@@ -78,6 +79,21 @@ git checkout <commit> -- presets/ # traer los presets de ese commit
 ```
 
 Después impórtalos otra vez con `File → Import → Import Preset` (Yes to all).
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests -t . -v
+```
+
+- `tests/test_presets.py` — rápido, sin slicer: formato de los JSON, nombres, herencia,
+  claves que el slicer reconoce, políticas acordadas (sin fuzzy skin en el preset, scarf
+  explícito) y que no se cuelen secretos.
+- `tests/test_slicing.py` — lamina una caja de 30×30×40 mm con el CLI de Bambu Studio y
+  comprueba que **cada ajuste del preset aparece aplicado en el gcode** y que el tiempo no
+  se dispara respecto al perfil base. Se salta solo si el slicer no está instalado.
+
+Ejecuta la suite antes de cada commit que toque `presets/`.
 
 ## `BambuStudio.conf`: por qué no está aquí
 

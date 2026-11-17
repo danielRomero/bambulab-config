@@ -7,3 +7,7 @@ BambuStudio.conf
 
 # Archivado histórico (backups antiguos, no se versionan)
 archive/
+
+# Python (tests)
+__pycache__/
+*.pyc
