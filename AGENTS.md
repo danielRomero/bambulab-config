@@ -64,7 +64,7 @@
   `top_one_wall_type = not apply`. Costura **`aligned`** y **sin scarf** (el scarf dejaba
   un *scar* visible en piezas planas).
 - `A1 · PLA · Decorativo` → `0.12mm Fine @BBL A1` (`GP077`): 2 paredes, 15 % gyroid, ironing
-  (12 %/0.1 mm, patrón `archimedeanchords`), **sin fuzzy skin** (va por objeto), scarf
+  (12 %, 0.2 mm, 80 mm/s, patrón `archimedeanchords`), **sin fuzzy skin** (va por objeto), scarf
   `external` explícito en el proceso,
   `wall_generator = arachne`, `detect_thin_wall`, evitar cruces, top monotonic. Sin overrides
   de velocidad/aceleración: hereda los del `0.12mm Fine`.
@@ -146,7 +146,7 @@ aplanados (`inherits` resuelto) y filamento eSUN. El tiempo sale de
 
 | Proceso | Antes | Ahora | Base equivalente |
 |---|---|---|---|
-| `A1 · PLA · Decorativo` | 68.1 min (+30 %) | **58.1 min** (+11 %) | 52.2 min (`0.12mm Fine`) |
+| `A1 · PLA · Decorativo` | 68.1 min (+30 %) | **53.7 min** (+3 %) | 52.2 min (`0.12mm Fine`) |
 | `A1 · PLA · Funcional` | 36.7 min | **35.2 min** | 35.8 min (`0.20mm Strength`) |
 | `A1 · PLA · Miniatura 0.4` | 111.0 min (+45 %) | **89.0 min** (+17 %) | 76.3 min (`0.08mm Extra Fine`) |
 | `A1 · TPU · Lento` | — | 77.0 min | 58.5 min (`0.20mm Standard`) |
@@ -156,8 +156,12 @@ aplanados (`inherits` resuelto) y filamento eSUN. El tiempo sale de
   No se persigue igualar el base.
 - El coste grande de Decorativo era el fuzzy skin (**+8.6 min**) y las velocidades
   capadas a mano; el de Miniatura, velocidades 40/60 mm/s en todo.
-- El ironing Archimedean añade **+0.9 min** en esta caja (30×30 mm de tapa); escala con
-  la superficie superior.
+- El ironing Archimedean añade **+0.9 min** en esta caja (30×30 mm de tapa). **Escala con el
+  área superior**: en un organizador de 25×14 cm costaba **145 min** con la config vieja
+  (spacing 0.1, speed 30) y **58 min** con la nueva (0.2/80). Medido 2026-12-17 laminando el
+  modelo real con el CLI: el ironing manda, scarf/arachne/evitar-cruces no cuestan tiempo.
+- En piezas con tapa grande, para quitar el ironing solo ahí: clic derecho → *Per-object
+  settings* → Ironing (o pintar caras), igual que el fuzzy skin.
 
 ## Actualizaciones del slicer (revisado 2026-12, 2.9.2)
 
