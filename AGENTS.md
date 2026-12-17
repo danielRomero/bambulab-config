@@ -8,9 +8,10 @@
 
 - Impresora: **Bambu Lab A1**, boquilla 0.4, placa **PEI texturizada**.
 - Fedora 44, KDE Wayland. CPU Broadwell 2c/4t, 7.6 GB RAM.
-- Bambu Studio: Flatpak oficial `com.bambulab.BambuStudio` **2.9.1** (build `02.09.01.70`),
-  con override `--socket=wayland`. Los presets llevan `version: 2.8.2.61` y se importan
-  sin avisos.
+- Bambu Studio: Flatpak oficial `com.bambulab.BambuStudio` **2.9.2** (build `02.09.02.65`,
+  Flathub 2026-11-24), con override `--socket=wayland`. Los presets llevan
+  `version: 2.8.2.61` y se importan sin avisos. La caché de claves de los tests
+  (`~/.cache/bambu-config-tests/`) se regeneró con el binario 2.9.2 (2026-12-17).
 - Datos del slicer (Flatpak): `~/.var/app/com.bambulab.BambuStudio/`.
 - El slicer sube la CPU a 93–100 °C → **cerrarlo** cuando no se esté usando.
 
@@ -158,9 +159,28 @@ aplanados (`inherits` resuelto) y filamento eSUN. El tiempo sale de
 - El ironing Archimedean añade **+0.9 min** en esta caja (30×30 mm de tapa); escala con
   la superficie superior.
 
-## Actualizaciones del slicer (revisado 2026-11, 2.9.1)
+## Actualizaciones del slicer (revisado 2026-12, 2.9.2)
 
-Lo que trae 2.9.1 (y sus betas 2.8.3/2.8.4) que **nos** afecta:
+### 2.9.2 (2026-11-24, build 02.09.02.65)
+
+Instalado 2026-12; tests de formato y laminado pasan sin cambios (sin regresión en
+tiempos ni claves). Lo que trae que **nos** afecta:
+
+- **Soporte árbol y soportes normales mejorados**: menos espera de laminado en modelos
+  con muchas caras de soporte. Afecta a Miniatura; el test de tiempos sigue pasando
+  (límites sin tocar).
+- **Fix del CLI**: ya no se queda colgado esperando al thread de backup al salir
+  (#12875). Importante para `tests/test_slicing.py`.
+- **Fix de temperatura**: la boquilla ya no se resetea tras la primera capa anulando
+  ajustes manuales (#13012).
+- Aviso nuevo de vibración con gyroid/honeycomb + aceleración alta (informativo; usamos
+  gyroid en Decorativo 15 % y TPU 20 % con aceleraciones del base, sin incidencias).
+- Costura mejorada en **multicolor** (no aplica: monocolor); densidad de relleno con
+  decimales (cosmético); soporte H2D/P3C y boquillas mixtas (otras máquinas).
+
+### 2.9.1 y betas 2.8.3/2.8.4
+
+Lo que trae 2.9.1 que **nos** afecta:
 
 - **Ironing Archimedean** (`ironing_pattern = archimedeanchords`, cuidado: no es
   `archimedeanspiral`, ese valor se ignora en silencio). Aplicado en Decorativo:
@@ -178,8 +198,9 @@ Lo que trae 2.9.1 (y sus betas 2.8.3/2.8.4) que **nos** afecta:
   desplazamientos; es automática con el slicer nuevo.
 - TPU 75A preset nuevo (nosotros usamos 95A); AMS backup y color mixing no aplican (sin AMS).
 
-Firmware de la A1 **01.09.00.00** (2026-11-09): seguridad, no se puede calibrar durante
-una impresión, arreglos de pantalla/recarga de filamento/recuperación tras corte. Lo
+Firmware de la A1: **01.09.00.00** (2026-11-09) sigue siendo la última versión a
+2026-12-16 — no hay firmware más nuevo. Seguridad, no se puede calibrar durante una
+impresión, arreglos de pantalla/recarga de filamento/recuperación tras corte. Lo
 relevante para nosotros: desde **01.08.00.00** los PA (K) están protegidos frente a
 cortes de luz, y hay **multicolor con bobina externa** (cambio manual a mitad de impresión,
 requiere Studio ≥ 2.5.2.65). Si se actualiza por SD: 01.08.01.00 es firmware puente
